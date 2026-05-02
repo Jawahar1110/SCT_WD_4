@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Weather Dashboard</title>
+    <!-- Premium modern font -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <meta name="description" content="A premium weather dashboard application.">
+</head>
+<body>
+    <div id="app-container" class="app-container default-bg">
+        <div class="weather-dashboard">
+            
+            <!-- Search Section -->
+            <div class="search-section">
+                <div class="search-bar">
+                    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                    <input type="text" id="city-input" placeholder="Search for a city..." autocomplete="off">
+                </div>
+                <!-- Suggestions Dropdown -->
+                <ul id="suggestions" class="suggestions-list hidden"></ul>
+            </div>
+
+            <!-- Error Message -->
+            <div id="error-message" class="alert-message hidden">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="12" y1="8" x2="12" y2="12"></line>
+                    <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                </svg>
+                <span id="error-text">City not found.</span>
+            </div>
+
+            <!-- Dashboard Grid -->
+            <div id="weather-info" class="dashboard-content hidden">
+                
+                <!-- Primary Weather Info -->
+                <div class="primary-info">
+                    <div class="location-header">
+                        <h1 id="city-name">--</h1>
+                        <p id="current-date">--</p>
+                    </div>
+                    
+                    <div class="temperature-display">
+                        <div class="temp-main">
+                            <span id="temp-value">--</span>
+                            <span class="temp-unit">°C</span>
+                        </div>
+                        <div class="condition-badge">
+                            <span id="weather-desc">--</span>
+                        </div>
+                    </div>
+                    
+                    <div class="high-low">
+                        <span>H: <strong id="temp-max">--</strong>°</span>
+                        <span class="dot-separator">•</span>
+                        <span>L: <strong id="temp-min">--</strong>°</span>
+                    </div>
+                </div>
+
+                <!-- Secondary Weather Details Grid -->
+                <div class="secondary-info">
+                    <div class="grid-container">
+                        
+                        <!-- Feels Like -->
+                        <div class="info-card">
+                            <div class="card-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                                </svg>
+                            </div>
+                            <div class="card-data">
+                                <span class="card-label">Feels Like</span>
+                                <span class="card-value" id="feels-like">--°C</span>
+                            </div>
+                        </div>
+
+                        <!-- Wind Speed -->
+                        <div class="info-card">
+                            <div class="card-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"></path>
+                                </svg>
+                            </div>
+                            <div class="card-data">
+                                <span class="card-label">Wind Speed</span>
+                                <span class="card-value" id="wind-speed">-- km/h</span>
+                            </div>
+                        </div>
+
+                        <!-- Humidity -->
+                        <div class="info-card">
+                            <div class="card-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+                                </svg>
+                            </div>
+                            <div class="card-data">
+                                <span class="card-label">Humidity</span>
+                                <span class="card-value" id="humidity">--%</span>
+                            </div>
+                        </div>
+
+                        <!-- Pressure -->
+                        <div class="info-card">
+                            <div class="card-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <path d="M12 8v4l3 3"></path>
+                                </svg>
+                            </div>
+                            <div class="card-data">
+                                <span class="card-label">Pressure</span>
+                                <span class="card-value" id="pressure">-- hPa</span>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
